@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jenesis Nova | Home Decors &amp; Bespoke Creations</title>
+<meta name="description" content="Jenesis Nova crafts home decor, divine idols and bespoke creations, blending traditional artistry with contemporary design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-alt:#f8f8f8;
+    --panel:#ffffff;
+    --red:#a3231d;
+    --red-soft:#c1362b;
+    --red-deep:#7e1a15;
+    --ink:#222222;
+    --muted:#666666;
+    --hair:rgba(28,26,23,0.18);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jost',sans-serif;font-weight:400;letter-spacing:0.01em;overflow-x:hidden;}
+  h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:0.02em;color:var(--ink);}
+  a{color:inherit;text-decoration:none;}
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.30em;
+    font-size:14px;
+	font-weight:500;
+    color:var(--red);
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:28px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--red));
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  section{padding:120px 0;position:relative;}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--hair),transparent);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:#ffffff;
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hair);
+  }
+.nav-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:16px 20px 16px 10px;   /* Top Right Bottom Left */
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+}
+  .brand{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-left:-40px;} /* Logo Space Changing */
+  .brand img{height:48px;width:auto;display:block;}
+  nav.tabs{display:flex;align-items:center;gap:14px;}
+  nav.tabs .divider{width:1px;height:26px;background:#000000;opacity:0.25;}
+  nav.tabs a{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;              /* Bolder text */
+    font-size:15px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:#000000;                /* Black text */
+    background:#ffffff;           /* White background */
+    border:1.5px solid #000000;   /* Black border */
+    border-radius:12px;
+    padding:10px 22px;
+    white-space:nowrap;
+    transition:all .3s ease;
+    display:block;
+  }
+    nav.tabs a:hover,
+    nav.tabs a.active{
+    background:#000000;           /* Black background */
+    color:#ffffff;                /* White text */
+    border-color:#000000;         /* Black border */
+    font-weight:700;
+  }
+  .menu-btn{display:none;background:none;border:1px solid var(--red);border-radius:8px;color:var(--red);padding:8px 12px;font-size:20px;cursor:pointer;}
+
+    @media(max-width:1000px){
+    nav.tabs{position:fixed;top:80px;left:0;right:0;background:var(--bg-alt);flex-direction:column;align-items:stretch;padding:20px;gap:10px;border-bottom:1px solid var(--hair);display:none;}
+    nav.tabs.open{display:flex;}
+    nav.tabs .divider{display:none;}
+    nav.tabs a{text-align:center;}
+    .menu-btn{display:block;}
+  }
+
+  /* ---------- HERO + CAROUSEL ---------- */
+  .hero{
+    min-height:92vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    padding:80px 32px 100px;
+    background:#ffffff;
+  }
+  /* rotating background slides */
+  .hero-carousel{position:absolute;inset:0;z-index:0;}
+  .hero-carousel-track{display:flex;width:100%;height:100%;transition:transform 1s cubic-bezier(.65,0,.35,1);}
+  .hero-slide{min-width:100%;height:100%;background-size:cover;background-position:center;}
+  /* opaque wash so imagery stays soft and text stays legible on brand's white aesthetic */
+  .hero-overlay{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,
+      rgba(255,255,255,0.55) 0%,
+      rgba(255,255,255,0.40) 40%,
+      rgba(255,255,255,0.60) 100%);
+  }
+  .hero::before{
+    content:'';
+    position:absolute;inset:0;z-index:2;
+    background-image:
+      linear-gradient(var(--hair) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hair) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.5;
+    mask-image:radial-gradient(ellipse at 50% 30%, black, transparent 70%);
+  }
+  .hero-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;}
+  .hero-logo{width:min(240px,50vw);margin-bottom:8px;}
+  .hero h1{
+    font-size:clamp(40px,6vw,74px);
+    margin:8px 0 6px;
+  }
+  .hero .tagline{
+    font-family:'Jost',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.3em;
+    font-size:clamp(11px,1.4vw,14px);
+    color:var(--red);
+    margin:18px 0 26px;
+  }
+  .hero p.lead{
+    max-width:560px;color:var(--muted);font-size:17px;line-height:1.7;
+  }
+  /* carousel controls */
+  .hero .carousel-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:46px;height:46px;border-radius:50%;
+    background:rgba(255,255,255,0.85);
+    border:1px solid var(--hair);
+    color:var(--red);font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;z-index:4;transition:background .25s ease, transform .25s ease;
+  }
+  .hero .carousel-arrow:hover{background:#fff;transform:translateY(-50%) scale(1.06);}
+  .hero .carousel-arrow.prev{left:24px;}
+  .hero .carousel-arrow.next{right:24px;}
+  .hero .carousel-dots{
+    position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+    display:flex;gap:9px;z-index:4;
+  }
+  .hero .carousel-dot{
+    width:9px;height:9px;border-radius:50%;
+    background:rgba(163,35,29,0.25);
+    border:1px solid var(--red);cursor:pointer;transition:background .25s ease;
+  }
+  .hero .carousel-dot.active{background:var(--red);}
+  @media(max-width:640px){
+    .hero .carousel-arrow{width:36px;height:36px;font-size:15px;}
+    .hero .carousel-arrow.prev{left:12px;}
+    .hero .carousel-arrow.next{right:12px;}
+  }
+  /* ---------- CTA BUTTON (Get a Quote) ---------- */
+.btn{
+    display:inline-block;
+    margin-top:34px;
+    padding:18px 65px;
+    min-width:290px;
+    text-align:center;
+
+    background:linear-gradient(180deg,#1b1b1b,#000000);
+    border:2px solid #000000;
+
+    border-radius:22px;
+
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#ffffff;
+
+    box-shadow:
+        0 10px 28px rgba(0,0,0,.35),
+        0 0 0 6px rgba(0,0,0,.08);
+
+    transition:
+        all .35s ease,
+        transform .35s cubic-bezier(.2,.8,.2,1);
+
+    position:relative;
+    overflow:hidden;
+    z-index:3;
+}
+.hero-content .btn{
+    margin-top:90px;
+}
+/* Animated Shine Effect */
+.btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:70%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.75),
+        transparent
+    );
+    transform:skewX(-25deg);
+    transition:left .7s ease;
+}
+
+/* Hover */
+/* ---------- HOVER EFFECT ---------- */
+.btn:hover{
+    background:linear-gradient(180deg,#ffffff,#f4f4f4);
+    border:2px solid #000000;
+
+    color:#000000;
+
+    transform:translateY(-4px) scale(1.03);
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.35),
+        0 0 0 8px rgba(0,0,0,.08);
+}
+
+/* Shine animation on hover */
+.btn:hover::before{
+    left:150%;
+}
+
+.btn:active{
+    transform:translateY(-1px);
+}
+
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;margin-top:40px;align-items:start;
+  }
+  .about-grid h2{font-size:clamp(30px,4vw,46px);margin:14px 0 22px;}
+  .about-grid p{color:var(--muted);line-height:1.85;font-size:16px;margin-bottom:16px;}
+  .about-side{
+    border:1px solid var(--hair);border-radius:var(--radius);
+    padding:32px;background:var(--panel);
+  }
+  .about-side h3{color:var(--red);font-size:22px;margin:0 0 10px;}
+  .about-side p{color:var(--muted);font-size:15px;line-height:1.75;margin:0 0 22px;}
+  .about-side p:last-child{margin-bottom:0;}
+
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+
+  /* ---------- EXPERTISE GRID ---------- */
+  .exp-head{text-align:center;max-width:680px;margin:14px auto 50px;}
+  .exp-head h2{font-size:clamp(30px,4vw,46px);}
+  .exp-head p{color:var(--muted);line-height:1.8;}
+  .exp-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  }
+  .exp-card{
+    border:1px solid var(--hair);border-radius:var(--radius);
+    padding:28px 20px;text-align:center;background:var(--panel);
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .exp-card:hover{transform:translateY(-4px);border-color:var(--red);}
+  .exp-card svg{width:34px;height:34px;stroke:var(--red);margin-bottom:14px;}
+  .exp-card span{font-size:13.5px;color:var(--muted);letter-spacing:0.03em;}
+  @media(max-width:860px){.exp-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- PILLAR / SERVICE CARDS ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px;}
+  .pillar{
+    border:1px solid var(--hair);border-radius:var(--radius);
+    padding:36px 30px;background:linear-gradient(180deg,var(--panel),transparent);
+    position:relative;
+  }
+  .pillar .tag{color:var(--red);font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:0.15em;text-transform:uppercase;}
+  .pillar h3{font-size:26px;margin:12px 0 14px;}
+  .pillar p{color:var(--muted);font-size:15px;line-height:1.75;}
+  @media(max-width:900px){.pillars{grid-template-columns:1fr;}}
+
+  /* ---------- SECTION VARIANT (alt bg) ---------- */
+  .alt{background:var(--bg-alt);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);}
+
+  /* generic section header */
+  .sec-head{max-width:720px;margin-bottom:54px;}
+  .sec-head h2{font-size:clamp(32px,4.4vw,50px);margin:14px 0 16px;}
+  .sec-head p{color:var(--muted);line-height:1.8;font-size:16px;}
+
+  .card-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .item-card{
+    border:1px solid var(--hair);border-radius:var(--radius);
+    overflow:hidden;background:var(--panel);
+  }
+  .item-card .swatch{
+    height:220px;
+    overflow:hidden;
+    background:#fff;
+    border-bottom:1px solid var(--hair);
+    padding:0;
+}
+.item-card .swatch img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.4s ease;
+}
+.item-card:hover .swatch img{
+    transform:scale(1.05);
+}
+  .item-card .body{padding:22px 22px 26px;}
+  .item-card h4{font-size:20px;margin:0 0 8px;color:var(--red);}
+  .item-card p{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0;}
+  @media(max-width:900px){.card-row{grid-template-columns:1fr;}}
+
+  /* ---------- divine series specific ---------- */
+  .divine-band{
+    display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;
+    margin-top:40px;padding:34px;border:1px solid var(--hair);border-radius:var(--radius);
+    background:radial-gradient(ellipse at 50% 0%, rgba(163,35,29,0.08), transparent 70%);
+  }
+  .divine-band div{text-align:center;padding:0 18px;}
+  .divine-band .num{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--red);}
+  .divine-band .lbl{font-size:12.5px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px;}
+
+  /* ---------- TEAM TEASER ---------- */
+  .team-strip{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  }
+  .team-strip p{color:var(--muted);line-height:1.85;font-size:16px;}
+  .team-visual{
+    height:280px;border-radius:var(--radius);border:1px solid var(--hair);
+    background:
+      radial-gradient(circle at 70% 30%, rgba(163,35,29,0.10), transparent 55%),
+      linear-gradient(160deg,#f2e9d2,#efe4cd);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .team-visual img{width:100%;height:100%;object-fit:cover;display:block;}
+  @media(max-width:860px){.team-strip{grid-template-columns:1fr;}}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  }
+  .contact-card{
+    border:1px solid var(--hair);border-radius:var(--radius);
+    padding:34px 30px;background:var(--panel);
+  }
+  .contact-card .role{color:var(--red);font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:6px;}
+  .contact-card h3{font-size:26px;margin:0 0 14px;}
+  .contact-card a.mail{color:var(--ink);font-size:15px;border-bottom:1px solid var(--hair);padding-bottom:2px;}
+  .contact-card a.mail:hover{color:var(--red);border-color:var(--red);}
+  .location{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-top:12px;
+    color:#222;
+    text-decoration:none;
+    font-family:'Jost',sans-serif;
+    font-size:15px;
+    font-weight:400;
+    line-height:1.6;
+    transition:.3s ease;
+}
+.location svg{flex-shrink:0;margin-top:5px;width:22px;height:22px;color:#000;}
+.location:hover{color:#a3231d;}
+.location:hover svg{color:#a3231d;}
+  .contact-form{border:1px solid var(--hair);border-radius:var(--radius);padding:34px 30px;background:var(--panel);}
+  .contact-form label{display:block;font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px;}
+  .contact-form label:first-child{margin-top:0;}
+  .contact-form input, .contact-form textarea{
+    width:100%;background:#ffffff;border:1.5px solid #000000;border-radius:8px;
+    padding:12px 14px;color:#000000;font-family:'Jost',sans-serif;font-size:15px;font-weight:500;transition:all .3s ease;
+  }
+  .contact-form textarea{
+    height:180px;min-height:180px;resize:vertical;
+}
+.contact-form input:hover,
+.contact-form textarea:hover{border-color:#000000;
+}
+ .contact-form button{margin-top:22px;width:100%;padding:15px;background:#ffffff;color:#000000;border:2px solid #000000;border-radius:10px;font-family:'Cormorant Garamond',serif;
+    font-weight:700;letter-spacing:0.10em;text-transform:uppercase;font-size:17px;cursor:pointer;transition:all .3s ease;
+}
+  .contact-form button:hover{background:#000000;color:#ffffff;border-color:#000000;
+}
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--hair);
+    padding:50px 0 30px;
+    background:var(--bg-alt);
+  }
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;align-items:flex-start;}
+  .foot-brand{display:flex;align-items:center;gap:12px;}
+  .foot-brand img{height:40px;}
+  .foot-brand span{font-family:'Cormorant Garamond',serif;letter-spacing:0.12em;font-size:17px;color:var(--ink);}
+  .foot-note{color:var(--muted);font-size:13px;max-width:340px;line-height:1.7;}
+  .foot-bottom{margin-top:34px;text-align:center;color:var(--muted);font-size:12.5px;letter-spacing:0.05em;}
+  
+  /* ===== Social Media Icons ===== */
+/* ===== Footer Right ===== */
+.footer-right{
+    display:flex;
+    flex-direction:column;
+    align-items:center;      /* Center everything */
+    justify-content:center;
+    text-align:center;
+}
+
+/* ===== Social Icons ===== */
+.social-icons{
+    display:flex;
+    justify-content:center;  /* Center icons */
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+    width:100%;
+}
+
+.social-icons a{
+    width:46px;
+    height:46px;
+    border:1.5px solid #000;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    color:#000;
+    text-decoration:none;
+    transition:all .35s ease;
+}
+
+.social-icons a svg{
+    width:20px;
+    height:20px;
+    fill:currentColor;
+}
+
+.social-icons a:hover{
+    background:#000;
+    color:#fff;
+    transform:translateY(-5px);
+    box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+
+.foot-note{
+    max-width:520px;
+    text-align:center;
+    margin:auto;
+    line-height:1.9;
+}
+
+@media(max-width:768px){
+
+    .footer-right{
+        align-items:center;
+    }
+
+    .social-icons{
+        justify-content:center;
+    }
+}
+
+/* ===== Back To Top Button ===== */
+.back-to-top{
+    width:46px;height:46px;margin:0 auto 22px;
+    border:1.5px solid #000;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:#fff;color:#000;text-decoration:none;
+    transition:all .35s ease;
+}
+.back-to-top span{display:inline-block;transform:rotate(90deg);font-size:18px;font-weight:700;line-height:1;}
+.back-to-top:hover{background:#000;color:#fff;transform:translateY(-5px);box-shadow:0 10px 24px rgba(0,0,0,.25);}
+
+/* ===== FOOTER REDESIGN: black rounded card, white text (fonts unchanged) ===== */
+footer{
+  background:#000;
+  color:#fff;
+  border:none;
+  border-radius:24px;
+  margin:40px 20px 20px;
+  padding:44px 24px 36px;
+}
+footer .social-icons{gap:16px;margin-bottom:20px;}
+footer .social-icons a,
+footer .back-to-top{
+  background:transparent;
+  border:1.5px solid #fff;
+  color:#fff;
+}
+footer .social-icons a svg{fill:currentColor;}
+footer .social-icons a:hover,
+footer .back-to-top:hover{
+  background:#fff;
+  color:#000;
+  border-color:#fff;
+  transform:translateY(-5px);
+  box-shadow:0 10px 24px rgba(255,255,255,.18);
+}
+footer .back-to-top{margin:0 auto 22px;}
+footer .foot-note{
+  color:#fff;
+  font-size:13.5px;
+  max-width:540px;
+  line-height:1.8;
+  margin:0 auto;
+  text-align:center;
+}
+footer .foot-copy{
+  display:inline-block;
+  margin-top:22px;
+  padding:9px 30px;
+  border:1px solid #fff;
+  border-radius:999px;
+  color:#fff;
+  font-size:13px;
+  letter-spacing:0.03em;
+  text-align:center;
+}
+footer .foot-copy strong{color:#fff;font-weight:600;}
+@media(max-width:600px){
+  footer{margin:30px 12px 14px;padding:36px 16px 28px;border-radius:20px;}
+  footer .social-icons{flex-wrap:wrap;gap:12px;}
+  footer .foot-copy{border-radius:22px;padding:10px 18px;}
+}
+
+/* ===== PREMIUM BLACK NAVIGATION STRIP ===== */
+header{
+  background:#0a0a0a;
+  backdrop-filter:none;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  box-shadow:0 6px 22px rgba(0,0,0,.28);
+}
+nav.tabs .divider{background:#ffffff;opacity:.22;}
+nav.tabs a{
+  background:transparent;
+  color:#ffffff;
+  border:1.5px solid rgba(255,255,255,.55);
+}
+nav.tabs a:hover,
+nav.tabs a.active{
+  background:#ffffff;
+  color:#000000;
+  border-color:#ffffff;
+}
+.menu-btn{
+  border:1px solid rgba(255,255,255,.55);
+  color:#ffffff;
+  background:transparent;
+}
+@media(max-width:1000px){
+  nav.tabs{
+    background:#0a0a0a;
+    border-bottom:1px solid rgba(255,255,255,.14);
+    box-shadow:0 14px 26px rgba(0,0,0,.35);
+  }
+}
+
+/* ===== NAVIGATION TABS FONT: Saira (tabs only, content fonts unchanged) ===== */
+nav.tabs a{
+  font-family:'Saira','Cormorant Garamond',sans-serif;
+  font-weight:500;
+  font-synthesis:none;
+  font-size:14px;
+  letter-spacing:.07em;
+  line-height:1.3;
+  padding:10px 20px;
+}
+nav.tabs a:hover,
+nav.tabs a.active{font-weight:500;}
+@media(min-width:1001px) and (max-width:1240px){
+  nav.tabs a{font-size:12.5px;letter-spacing:.04em;padding:9px 11px;}
+}
+@media(max-width:1000px){
+  nav.tabs a{font-size:16px;}
+}
+
+  /* ===== COMPANY BLOG BOOK (cover opens, pages turn on scroll) ===== */
+  .bb-section{padding:0;}
+  .bb-src{padding:90px 0;}
+  .bb-item{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:20px;}
+  .bb-item img{width:100%;height:auto;display:block;border-radius:14px;}
+  .bb-item ul{margin:12px 0 0;padding:0;list-style:none;}
+  .bb-item li{padding:8px 0;border-top:1px solid var(--hair,#ddd);}
+  .bb-item+.bb-item{margin-top:56px;}
+  @media(max-width:760px){.bb-item{grid-template-columns:1fr;}}
+  .bb-pin{display:none;}
+  .bb-ready .bb-src{display:none;}
+  .bb-ready .bb-pin{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;height:100dvh;box-sizing:border-box;padding:84px 20px 8px;overflow-x:clip;background:var(--bg);}
+  .bb-stage{filter:drop-shadow(0 18px 26px rgba(40,15,5,.3));}
+  .bb-book{position:relative;--u:10px;--fr:14px;margin:var(--fr) 0;perspective:2000px;will-change:transform;}
+  .bb-slot{position:absolute;top:0;height:100%;z-index:1;}
+  .bb-book.spread .sR{right:0;width:50%;}
+  .bb-book.single .sR{left:0;width:100%;}
+  .bb-leaf{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d;will-change:transform;}
+  .bb-book.spread .bb-leaf{right:0;width:50%;}
+  .bb-book.single .bb-leaf{left:0;width:100%;}
+  .bb-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+  .bb-face.bk{transform:rotateY(180deg);}
+  .bb-pg{position:relative;width:100%;height:100%;box-sizing:border-box;background:#f6ebd3;overflow:hidden;}
+  .bb-pg::after{content:'';position:absolute;inset:calc(var(--u)*1);border:1px solid rgba(163,35,29,.7);pointer-events:none;}
+  .bb-pg.L{border-radius:6px 0 0 6px;}
+  .bb-pg.R{border-radius:0 6px 6px 0;}
+  .bb-pg.L::before,.bb-pg.R::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;}
+  .bb-pg.L::before{background:linear-gradient(to right,rgba(60,30,10,0) 84%,rgba(60,30,10,.2));}
+  .bb-pg.R::before{background:linear-gradient(to left,rgba(60,30,10,0) 84%,rgba(60,30,10,.2));}
+  .bb-pg.cover::after,.bb-pg.cover::before{display:none;}
+  .bb-pg.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .bb-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--u)*2.4) calc(var(--u)*2.8) calc(var(--u)*3.8);}
+  .bb-eb{font-family:'Jost',sans-serif;font-weight:500;font-size:calc(var(--u)*.95);letter-spacing:.28em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:calc(var(--u)*.9);margin-bottom:calc(var(--u)*1);}
+  .bb-eb i{display:block;width:calc(var(--u)*2.4);height:1px;background:var(--red);}
+  .bb-tx{flex:1;min-height:0;overflow:hidden;font-size:var(--fs,15px);}
+  .bb-tx h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.7em;line-height:1.14;color:#000;margin:0 0 .5em;letter-spacing:.01em;}
+  .bb-tx p{font-family:'Jost',sans-serif;font-weight:400;font-size:1em;line-height:1.5;color:#000;text-align:justify;margin:0 0 .6em;}
+  .bb-tx ul{list-style:none;margin:.3em 0 0;padding:0;}
+  .bb-tx li{font-family:'Jost',sans-serif;font-size:1em;line-height:1.45;color:#000;padding:.4em 0;border-top:1px solid rgba(163,35,29,.25);}
+  .bb-tx li b{font-weight:500;color:var(--red);letter-spacing:.04em;}
+  .bb-imgf{flex:1;min-height:0;border:1px solid rgba(163,35,29,.4);border-radius:calc(var(--u)*1);background:#fbf5e6;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:calc(var(--u)*1.2);}
+  .bb-imgf img{max-width:100%;max-height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;}
+  .bb-cap{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:calc(var(--u)*1.25);color:#7a5a3a;text-align:center;margin-top:calc(var(--u)*.8);}
+  .bb-num{position:absolute;bottom:calc(var(--u)*1.5);left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:calc(var(--u)*1.25);color:#8a6a4a;z-index:2;}
+  .bb-curve{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;}
+  .bb-curve.f{background:linear-gradient(to right,rgba(255,255,255,.55),rgba(255,255,255,0) 55%,rgba(0,0,0,.2));}
+  .bb-curve.b{background:linear-gradient(to left,rgba(255,255,255,.55),rgba(255,255,255,0) 55%,rgba(0,0,0,.2));}
+  .bb-sh{position:absolute;top:0;height:100%;pointer-events:none;opacity:0;z-index:2;}
+  .bb-book.spread .shR{left:50%;width:50%;transform-origin:left center;background:linear-gradient(to left,rgba(40,20,5,0),rgba(40,20,5,.5));}
+  .bb-book.spread .shL{left:0;width:50%;transform-origin:right center;background:linear-gradient(to right,rgba(40,20,5,0),rgba(40,20,5,.5));}
+  .bb-book.single .shR{left:0;width:100%;transform-origin:left center;background:linear-gradient(to left,rgba(40,20,5,0),rgba(40,20,5,.5));}
+  .bb-book.single .shL{display:none;}
+  .bb-hint{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:opacity .45s ease;}
+  .bb-hint.gone{opacity:0;}
+  .bb-case{position:absolute;inset:calc(var(--fr)*-1);background:#5a2418;border-radius:14px;z-index:0;opacity:0;pointer-events:none;}
+  .bb-pg.back::before,.bb-pg.back::after{display:none;}
+  .bb-pg.back .bb-bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .bb-dir{position:absolute;left:13%;top:38%;width:26.5%;height:21.8%;border-radius:9%;overflow:hidden;border:2.5px solid #d9a93a;background:#cdbba0;display:none;z-index:2;}
+  .bb-dir img{width:100%;height:100%;object-fit:cover;display:block;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <img src="Images/logo.png" alt="Jenesis Nova">
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
+    <nav class="tabs" id="navTabs">
+      <a href="index.html">Home</a>
+      <div class="divider"></div>
+      <a href="about-us.html">About Us</a>
+      <div class="divider"></div>
+      <a href="index.html#home-decor">Home Decor</a>
+      <div class="divider"></div>
+      <a href="index.html#bespoke-series">Bespoke Creations</a>
+      <div class="divider"></div>
+      <a href="technology.html">Technology</a>
+      <div class="divider"></div>
+	  <a href="blog.html" class="active">Blogs</a>
+      <div class="divider"></div>
+      <a href="index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<section class="hero" id="blog-top">
+
+<div class="hero-carousel"><div class="hero-carousel-track"><div class="hero-slide"style="background-image:url('Images/blog-hero.png');">
+        </div>
+    </div>
+</div>
+
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<div class="eyebrow">
+BLOG
+</div>
+<h1>
+Insights & Inspiration
+</h1>
+<p class="lead">
+Explore the latest trends in 3D printing, home décor, divine artistry,
+custom furniture, innovative manufacturing and bespoke craftsmanship.
+</p>
+<a href="#blogBook" class="btn">
+Read Articles
+</a>
+</div>
+</section>
+<section>
+<div class="wrap"><div class="eyebrow">LATEST FROM JENESIS NOVA</div>
+<h2>Where Ideas Become Reality</h2>
+<p style="text-align:justify;">At Jenesis Nova, every creation begins with an idea.
+Our blog showcases the journey from digital design to premium 3D printed masterpieces. Discover design
+inspiration, manufacturing innovations, artistic techniques, and behind-the-scenes stories that shape
+our collections.</p>
+</div></section>
+
+<section class="alt"><div class="wrap"><div class="eyebrow">CREATIVITY & INNOVATION</div>
+<h2>Designing the Future with 3D Printing</h2>
+<p style="text-align:justify;">Learn how modern additive manufacturing transforms traditional craftsmanship into premium products.
+Explore articles covering home décor, deity idols,custom furniture, architecture, sculptures,materials, finishing techniques, and sustainable design solutions.
+</p>
+</div>
+</section>
+<!-- ================= COMPANY BLOG BOOK ================= -->
+<!-- Source for the book. Each <article class="bb-item"> becomes one spread (photo page on the left, details page on the right).
+     To add an article later, copy one article block and change the text and image. If JavaScript is unavailable this simple layout is shown. -->
+<section class="bb-section" id="blogBook" aria-label="Company Blog">
+<div class="bb-src"><div class="wrap">
+  <div class="eyebrow">Featured Article</div>
+  <article class="bb-item" data-label="3D printed sofa" data-caption="The 3D printed sofa" data-eyebrow="Featured article">
+    <div class="bb-img"><img src="Images/sofa.png" alt="Red 3D printed sofa by Jenesis Nova" loading="lazy"></div>
+    <div class="bb-txt-src">
+      <h2>Modern Furniture through 3D Printing</h2>
+      <p>Creating elegant furniture with lightweight structures and premium finishes. Every piece is designed digitally and printed layer by layer, so the shape is limited only by imagination.</p>
+      <ul>
+        <li><b>Form.</b> Flowing, sculpted shapes that are hard to make by hand.</li>
+        <li><b>Structure.</b> Light, strong and made to order for your space.</li>
+        <li><b>Finish.</b> Smooth, premium surfaces in the colour you choose.</li>
+        <li><b>Soon.</b> Materials, sizes and project stories will be added here.</li>
+      </ul>
+    </div>
+  </article>
+  <article class="bb-item" data-label="3D printed arts" data-caption="The future of 3D printed arts" data-eyebrow="Featured article">
+    <div class="bb-img"><img src="Images/chesscoin.png" alt="Robotic arm 3D printing a black sculpture" loading="lazy"></div>
+    <div class="bb-txt-src">
+      <h2>The Future of 3D Printed Arts</h2>
+      <p>Explore how additive manufacturing is changing modern interior spaces. Robotic arms now print sculptures, statues and decorative pieces with a level of detail and scale that was hard to imagine a few years ago.</p>
+      <ul>
+        <li><b>Design.</b> Ideas move from screen to sculpture without the limits of traditional moulds.</li>
+        <li><b>Scale.</b> From table-top pieces to life-size statues, printed in one continuous process.</li>
+        <li><b>Craft.</b> Hand finishing adds the final touch to every printed piece.</li>
+        <li><b>Soon.</b> More project stories and behind-the-scenes details will be added here.</li>
+      </ul>
+    </div>
+  </article>
+  <article class="bb-item" data-label="Modern furniture" data-caption="Modern furniture, crafted with precision" data-eyebrow="Featured article">
+    <div class="bb-img"><img src="Images/contemporary.png" alt="Orange 3D printed chair with a black stool" loading="lazy"></div>
+    <div class="bb-txt-src">
+      <h2>Crafting modern furniture with Precision</h2>
+      <p>Combining tradition with cutting-edge 3D printing technology. Careful design and precise machines come together to make furniture that feels both timeless and new.</p>
+      <ul>
+        <li><b>Tradition.</b> Classic craftsmanship guides the shape, comfort and finish.</li>
+        <li><b>Precision.</b> Digital design and exact printing keep every curve consistent.</li>
+        <li><b>Colour.</b> Bold, rich finishes for chairs, stools and accent pieces.</li>
+        <li><b>Soon.</b> Materials, sizes and project stories will be added here.</li>
+      </ul>
+    </div>
+  </article>
+</div></div>
+<!-- Back cover (shown at the end of the book) and the Company Director photo slot.
+     To add the director's photo: upload it to the Images folder as director.png (a square portrait works best).
+     It then appears automatically inside the framed spot on the back cover. Until then the back cover image is shown as it is. -->
+<aside class="bb-backsrc" hidden data-cover="Images/blog-cover.jpg" data-back="Images/blog-back-cover.jpg" data-director="Images/director.png"></aside>
+<div class="bb-pin" id="bbPin">
+  <div class="bb-stage"><div class="bb-book" id="bbBook"></div></div>
+  <div class="bb-hint" id="bbHint"><svg width="16" height="24" viewBox="0 0 16 24" aria-hidden="true"><rect x="1" y="1" width="14" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="7" y="5" width="2" height="5" rx="1" fill="currentColor"><animate attributeName="y" values="5;9;5" dur="1.4s" repeatCount="indefinite"/></rect></svg><span>Scroll to open the book</span></div>
+</div>
+</section>
+
+
+<section class="alt"><div class="wrap"><div class="sec-head"><div class="eyebrow">SUBSCRIBE</div>
+<h2>Never Miss an Update</h2>
+<p>Receive the latest articles, product launches,design inspirations and exclusive updates directly to your inbox.</p>
+</div>
+<form class="contact-form"><label>Email Address</label><input type="email" placeholder="Enter your email">
+<button>Subscribe</button>
+</form>
+</div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Contact Us</div>
+      <h2>Let's start your piece</h2>
+      <p>Reach out for quotes, custom orders or trade enquiries, our team will responds within one business day.</p>
+    </div>
+    <div class="contact-grid">
+      <div style="display:flex;flex-direction:column;gap:22px;">
+        <div class="contact-card">
+          <div class="role">Enquiries</div>
+          <h3>Jayaraman V</h3>
+          <a class="mail" href="mailto:jayaraman@jenesisnova.com">jayaraman@jenesisnova.com</a>
+        </div>
+	    <div class="contact-card">
+          <div class="role">Enquiries</div>
+          <h3>Mathivijay M</h3>
+          <a class="mail" href="mailto:mathi@jenesisnova.com">mathi@jenesisnova.com</a>
+        </div>
+		<div class="contact-card">
+          <div class="role">VISIT US</div>
+          <h3>Address</h3>
+          <a class="location"href="https://www.google.com/maps/search/?api=1&query=1-8+Rajeshwari+Nagar,+Kavalcheri+Road,+Thirumazhisai,+Chennai+600124"target="_blank">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+    </svg>
+    <span>
+        1-8, Rajeshwari Nagar,Kavalcheri Road,Thirumazhisai,Chennai - 600124
+    </span>
+</a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); this.reset(); alert('Thank you — we will be in touch shortly.');">
+        <label for="name">Name</label>
+        <input id="name" type="text" required placeholder="Your name">
+        <label for="email">Email</label>
+        <input id="email" type="email" required placeholder="you@example.com">
+        <label for="msg">What are you looking for?</label>
+        <textarea id="msg" required placeholder="Tell us about your project"></textarea>
+        <button type="submit">Send Enquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+<div class="footer-right">
+    <div class="social-icons">
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24">
+                <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/>
+            </svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24">
+                <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm5 4a6 6 0 110 12 6 6 0 010-12zm6.5-.75a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5z"/>
+            </svg>
+        </a>
+        <!-- Google Business -->
+        <a href="https://business.google.com/" target="_blank" aria-label="Google Business">
+            <svg viewBox="0 0 24 24">
+                <path d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v4h5.5c-.2 1.2-.9 2.3-1.9 3v2.5h3c1.8-1.7 3.2-4.3 3.2-7.5zM12 22c2.7 0 5-0.9 6.7-2.4l-3-2.5c-.8.5-1.8.9-3.7.9-2.8 0-5.2-1.9-6-4.4H2.8v2.7A10 10 0 0012 22zm-6-10c0-.8.1-1.6.4-2.4V6.9H2.8A10 10 0 002 12c0 1.7.4 3.3.8 5.1l3.2-2.5A6 6 0 016 12zm6-6c1.5 0 2.8.5 3.8 1.5l2.8-2.8C17 2.9 14.8 2 12 2A10 10 0 002.8 6.9l3.6 2.7C6.8 7.1 9.2 6 12 6z"/>
+            </svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24">
+                <path d="M4.98 3.5A2.5 2.5 0 102.5 6a2.5 2.5 0 002.48-2.5zM3 8h4v13H3zm7 0h3.8v1.8h.1c.5-1 1.9-2.1 3.9-2.1 4.2 0 5 2.8 5 6.4V21h-4v-5.8c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H10z"/>
+            </svg>
+        </a>
+        <!-- WhatsApp Business -->
+        <a href="https://wa.me/916385072324" target="_blank" aria-label="WhatsApp Business">
+            <svg viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.09.55 4.14 1.59 5.95L0 24l6.35-1.66a11.9 11.9 0 005.7 1.46h.01c6.56 0 11.89-5.33 11.89-11.89a11.8 11.8 0 00-3.43-8.43zM12.06 21.7a9.8 9.8 0 01-4.99-1.37l-.36-.21-3.77.99 1.01-3.67-.23-.38a9.79 9.79 0 01-1.5-5.18c0-5.43 4.42-9.85 9.85-9.85 2.63 0 5.1 1.02 6.96 2.88a9.78 9.78 0 012.89 6.97c0 5.43-4.42 9.85-9.86 9.85zm5.4-7.36c-.3-.15-1.79-.88-2.07-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.49-.89-.79-1.49-1.77-1.66-2.07-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.64-.93-2.25-.25-.6-.5-.52-.68-.53h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.13 4.54.72.31 1.29.5 1.73.64.73.23 1.39.2 1.91.12.58-.09 1.79-.73 2.04-1.43.25-.71.25-1.31.18-1.43-.08-.12-.28-.2-.58-.35z"/>
+            </svg>
+        </a>
+    </div>
+
+	<!-- Back To Top -->
+<a href="#blog-top" class="back-to-top" aria-label="Back to Top">
+     <span>&#10094;</span>
+</a>
+
+<div class="foot-note">
+    Jenesis Nova creates premium 3D printed home d&eacute;cor, divine art, architectural models, through innovative design, precision additive manufacturing, delivering contemporary solutions for residential, commercial spaces.</div>
+<div class="foot-copy">&copy; 2026 <strong>Jenesis Nova</strong>. All Rights Reserved.</div>
+</div>
+</footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navTabs = document.getElementById('navTabs');
+  menuBtn.addEventListener('click', () => navTabs.classList.toggle('open'));
+  navTabs.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navTabs.classList.remove('open')));
+
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav.tabs a');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`nav.tabs a[href="#${e.target.id}"]`);
+        if(active) active.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(s => obs.observe(s));
+  
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ===== COMPANY BLOG BOOK: front cover opens, pages turn, back cover closes (pinned, scrubbed) ===== */
+(function(){
+  var sec=document.getElementById('blogBook');
+  if(!sec||typeof gsap==='undefined'||typeof ScrollTrigger==='undefined') return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ignoreMobileResize:true});
+  var items=[].slice.call(sec.querySelectorAll('.bb-item')), pin=document.getElementById('bbPin'),
+      book=document.getElementById('bbBook'), hint=document.getElementById('bbHint'), cfg=sec.querySelector('.bb-backsrc');
+  if(!items.length) return;
+  var COVER=(cfg&&cfg.getAttribute('data-cover'))||'Images/blog-cover.jpg', BACK=(cfg&&cfg.getAttribute('data-back'))||'Images/blog-back-cover.jpg',
+      DIR=(cfg&&cfg.getAttribute('data-director'))||'Images/director.png', RATIO=0.8374;   /* cover width / height */
+  var data=items.map(function(it){return{label:it.getAttribute('data-label')||'',caption:it.getAttribute('data-caption')||'',
+    eyebrow:it.getAttribute('data-eyebrow')||'Featured article',img:it.querySelector('.bb-img img'),src:it.querySelector('.bb-txt-src')};});
+  var pages=[]; data.forEach(function(d,i){pages.push({t:'img',i:i});pages.push({t:'txt',i:i});});
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function eb(x){var e=el('div','bb-eb');e.appendChild(el('i'));e.appendChild(document.createTextNode(x));return e;}
+  function page(d,num,side){
+    var pg=el('div','bb-pg '+side),inn=el('div','bb-in');
+    if(d==='cover'){pg.className='bb-pg R cover';var im=el('img');im.src=COVER;im.alt='Jenesis Nova Tales of Craftsmanship, company blog';pg.appendChild(im);return pg;}
+    if(d==='back'){pg.className='bb-pg '+side+' back';var bi=el('img','bb-bimg');bi.src=BACK;bi.alt='Jenesis Nova back cover: thank you';pg.appendChild(bi);
+      var w=el('div','bb-dir'),di=el('img');di.alt='Company Director';di.onload=function(){w.style.display='block';};di.onerror=function(){w.style.display='none';};di.src=DIR;w.appendChild(di);pg.appendChild(w);return pg;}
+    if(d===null){pg.appendChild(el('div','bb-in'));return pg;}
+    var a=data[d.i];
+    if(d.t==='img'){inn.appendChild(eb('N\u00B0 0'+(d.i+1)+' \u00B7 '+a.label));var f=el('div','bb-imgf'),c=a.img.cloneNode(true);
+      c.removeAttribute('loading');f.appendChild(c);inn.appendChild(f);inn.appendChild(el('div','bb-cap',a.caption));}
+    else{inn.appendChild(eb(a.eyebrow));var tx=el('div','bb-tx');[].forEach.call(a.src.children,function(n){tx.appendChild(n.cloneNode(true));});inn.appendChild(tx);}
+    pg.appendChild(inn);pg.appendChild(el('div','bb-num',String(num)));return pg;}
+  function slot(c,p){var s=el('div','bb-slot '+c);s.appendChild(p);return s;}
+  function leaf(fr,bk){var lf=el('div','bb-leaf'),f=el('div','bb-face fr'),b=el('div','bb-face bk'),cf=el('div','bb-curve f'),cb=el('div','bb-curve b');
+    fr.appendChild(cf);bk.appendChild(cb);f.appendChild(fr);b.appendChild(bk);lf.appendChild(f);lf.appendChild(b);return{el:lf,cf:cf,cb:cb,z:0};}
+  var mode='',leaves=[],proxies=[],tl=null,shR,shL,caseEl,blank=null;
+  function modeNow(){return window.innerWidth<820?'single':'spread';}
+  function build(m){
+    mode=m;leaves=[];blank=null;book.innerHTML='';book.className='bb-book '+m;var n=data.length,last=pages.length-1;
+    caseEl=el('div','bb-case');book.appendChild(caseEl);
+    if(m==='spread'){
+      blank=slot('sR',page(null,0,'R'));book.appendChild(blank);                       /* inside of the back board */
+      var L0=leaf(page('cover',0,'R'),page(pages[0],1,'L'));leaves.push(L0);book.appendChild(L0.el);
+      for(var k=1;k<n;k++){var L=leaf(page(pages[2*k-1],2*k,'R'),page(pages[2*k],2*k+1,'L'));leaves.push(L);book.appendChild(L.el);}
+      var LZ=leaf(page(pages[last],last+1,'R'),page('back',0,'L'));leaves.push(LZ);book.appendChild(LZ.el);
+    }else{
+      book.appendChild(slot('sR',page('back',0,'R')));
+      var C=leaf(page('cover',0,'R'),page(null,0,'L'));leaves.push(C);book.appendChild(C.el);
+      for(var j=0;j<=last;j++){var S=leaf(page(pages[j],j+1,'R'),page(null,0,'L'));leaves.push(S);book.appendChild(S.el);}
+    }
+    shR=el('div','bb-sh shR');shL=el('div','bb-sh shL');book.appendChild(shR);book.appendChild(shL);
+    sizeBook();fit();renderAll();}
+  function sizeBook(){
+    var pad=Math.max(8,Math.min(14,window.innerWidth*.014)),
+        avail=Math.max(260,(pin.clientWidth||window.innerWidth)-40-2*pad),maxH=Math.max(380,Math.min(800,window.innerHeight-154)),pw;
+    book.style.setProperty('--fr',pad+'px');
+    if(mode==='spread'){var bw=Math.min(avail,maxH*RATIO*2);pw=bw/2;book.style.width=bw+'px';book.style.height=(pw/RATIO)+'px';}
+    else{pw=Math.min(avail,440,maxH*RATIO);book.style.width=pw+'px';book.style.height=(pw/RATIO)+'px';}
+    book.style.setProperty('--u',Math.max(6,pw/55)+'px');}
+  function fit(){
+    var u=parseFloat(getComputedStyle(book).getPropertyValue('--u'))||10,fs=Math.min(20,Math.max(10,u*1.7)),size=fs,
+        bx=[].slice.call(book.querySelectorAll('.bb-tx'));
+    bx.forEach(function(t){var f=fs;t.style.setProperty('--fs',f+'px');while(t.scrollHeight>t.clientHeight+1&&f>8.5){f-=.5;t.style.setProperty('--fs',f+'px');}size=Math.min(size,f);});
+    bx.forEach(function(t){t.style.setProperty('--fs',size+'px');});}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+  function renderLeaf(i,p){var L=leaves[i],s=Math.sin(p*Math.PI),z=mode==='single'?200-i*10:(p<.5?200-i*10:10+i*10);
+    L.el.style.transform='rotateY('+(-p*180)+'deg)';L.el.style.zIndex=z;L.z=z;
+    L.cf.style.opacity=p<.5?s*.95:0;L.cb.style.opacity=p>=.5?s*.95:0;
+    L.el.style.visibility=(mode==='single'&&p>=.999)?'hidden':'visible';}
+  function renderAll(){
+    var act=-1,last=leaves.length-1;
+    for(var i=0;i<leaves.length;i++){var p=proxies[i]?proxies[i].p:0;renderLeaf(i,p);if(p>.001&&p<.999&&act<0)act=i;}
+    var e0=ease(proxies[0]?proxies[0].p:0),e1=ease(proxies[last]?proxies[last].p:0);
+    book.style.transform=mode==='spread'?'translateX('+(-25*(1-e0)+25*e1)+'%)':'none';   /* front cover centred, open book centred, back cover centred */
+    caseEl.style.opacity=e0*(1-e1);                                                           /* brown frame only while the book is open */
+    if(blank)blank.style.opacity=1-e1;
+    if(!shR)return;shR.style.opacity=0;shL.style.opacity=0;
+    if(act>=0){var q=proxies[act].p,th=q*Math.PI,zz=leaves[act].z-5;
+      if(q<.5){shR.style.opacity=.95*Math.sin(th);shR.style.transform='scaleX('+Math.cos(th)+')';shR.style.zIndex=zz;}
+      else if(mode==='spread'&&act>0){shL.style.opacity=.95*Math.sin(th);shL.style.transform='scaleX('+(-Math.cos(th))+')';shL.style.zIndex=zz;}}}
+  function setup(){
+    var n=leaves.length,per=mode==='single'?.75:1;proxies=leaves.map(function(){return{p:0};});
+    tl=gsap.timeline({defaults:{ease:'power1.inOut'},onUpdate:renderAll,scrollTrigger:{trigger:pin,start:'top top',
+      end:function(){return'+='+Math.round(window.innerHeight*per*n);},pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true,
+      onUpdate:function(s){hint.classList.toggle('gone',s.progress>.01);}}});
+    leaves.forEach(function(L,i){tl.to(proxies[i],{p:1,duration:1},i);});}
+  function teardown(){if(tl){if(tl.scrollTrigger)tl.scrollTrigger.kill(true);tl.kill();tl=null;}}
+  sec.classList.add('bb-ready');build(modeNow());setup();
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var m=modeNow();
+    if(m!==mode){teardown();build(m);setup();ScrollTrigger.refresh();}else{sizeBook();fit();ScrollTrigger.refresh();}},200);});
+  window.addEventListener('load',function(){sizeBook();fit();ScrollTrigger.refresh();});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){sizeBook();fit();});}
+})();
+</script>
+</body>
+</html>
